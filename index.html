@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FeelBetter | SleepM — Recuperación total mientras duermes</title>
+    <!-- Google Fonts + Font Awesome 6 (Free) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FBF9F7;
+            color: #1F2A2F;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1F3B3B 0%, #2B5E5E 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            color: #1F2A2F;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section-sm {
+            padding: 60px 0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #E7E5E0;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1F3B3B;
+            margin-bottom: 1rem;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        .btn-primary {
+            background: #1F3B3B;
+            color: white;
+            box-shadow: 0 8px 20px rgba(31,59,59,0.2);
+        }
+        .btn-primary:hover {
+            background: #0F2A2A;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(31,59,59,0.25);
+        }
+        .btn-outline {
+            border: 1.5px solid #1F3B3B;
+            color: #1F3B3B;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #1F3B3B;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .btn-reg {
+            background: #C6A15B;
+            color: #1F2A2F;
+            box-shadow: 0 6px 14px rgba(198,161,91,0.2);
+        }
+        .btn-reg:hover {
+            background: #B58E4A;
+            transform: translateY(-2px);
+        }
+
+        /* Layout grids */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+            border: 1px solid #EFECE8;
+        }
+        .feature-card i {
+            font-size: 2.4rem;
+            color: #C6A15B;
+            margin-bottom: 20px;
+        }
+        .feature-card h4 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .check-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+        .check-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .check-list i.fa-check-circle {
+            color: #2B5E5E;
+            font-size: 1.2rem;
+        }
+
+        /* Video + image placeholder */
+        .media-wrapper {
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+        }
+        .product-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .video-container {
+            background: #1F2A2F;
+            border-radius: 32px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+        }
+        .video-thumb {
+            width: 100%;
+            display: block;
+            transition: all 0.3s;
+            opacity: 0.85;
+        }
+        .play-icon-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(4px);
+            width: 80px;
+            height: 80px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .video-container:hover .play-icon-overlay {
+            background: #C6A15B;
+            color: #1F2A2F;
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            margin: 32px 0;
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.05);
+            border-left: 6px solid #C6A15B;
+        }
+        .who-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 24px 0;
+        }
+        .who-item {
+            background: #F1EFEB;
+            border-radius: 100px;
+            padding: 8px 20px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        hr.divider {
+            margin: 48px 0 32px;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #DCD7CF, transparent);
+        }
+        .quote-text {
+            font-size: 1.3rem;
+            line-height: 1.4;
+            font-style: normal;
+            font-weight: 500;
+            color: #2B3B3B;
+        }
+        @media (max-width: 900px) {
+            .container { padding: 0 24px; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.9rem; }
+            .two-col-grid { grid-template-columns: 1fr; gap: 32px; }
+            .section { padding: 60px 0; }
+        }
+        @media (max-width: 550px) {
+            .btn-group { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+            .feature-card { padding: 20px; }
+        }
+        .nav-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #E9E4DD;
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(130deg, #1F3B3B, #C6A15B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            color: #C6A15B;
+            background: none;
+            -webkit-background-clip: unset;
+        }
+        footer {
+            background: #F2EFEA;
+            text-align: center;
+            padding: 32px 0;
+            color: #5F6C6A;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header + Botón de registro visible -->
+    <div class="nav-banner">
+        <div class="logo">feelbetter<span> ✦ </span>SleepM</div>
+        <button class="btn btn-outline" id="registerBtnHeader" style="padding: 10px 24px;">
+            <i class="fas fa-user-plus"></i> Registro
+        </button>
+    </div>
+</div>
+
+<main>
+    <!-- Hero: imagen + texto principal (imagen requerida) -->
+    <div class="container">
+        <div class="two-col-grid">
+            <div>
+                <div class="badge"><i class="fas fa-moon"></i> Recuperación profunda</div>
+                <h1>This Is Not a Mattress Topper.<br>It’s Full-Body Recovery While You Sleep.</h1>
+                <p style="font-size: 1.15rem; line-height: 1.5; color: #2C3E3E; margin-top: 16px;">
+                    You don’t wake up tired because you didn’t sleep long enough…<br>
+                    You wake up tired because your body never fully recovered.
+                </p>
+                <p style="margin-top: 20px; font-weight: 500;">
+                    Stress doesn’t stay in your mind.<br>
+                    It lives in your body.<br>
+                    In your muscles.<br>
+                    In your nervous system.<br>
+                    In the tension you carry every single day.<br>
+                    So even when you sleep… You don’t actually rest.
+                </p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary" id="ctaTopperBtn"><i class="fas fa-bed"></i> Get Your SleepM Luxury Topper</a>
+                    <button class="btn btn-reg" id="registerBtnHero"><i class="fas fa-calendar-check"></i> Regístrate ahora</button>
+                </div>
+            </div>
+            <div class="media-wrapper">
+                <!-- IMAGEN principal (espacio de imagen requerido) -->
+                <img class="product-img" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&auto=format" alt="Luxury bedroom recovery topper" style="border-radius: 32px; width:100%; height:auto;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Space (placeholder con interacción) + copy The SleepM Luxury Topper -->
+    <div class="container section-sm">
+        <div style="text-align: center; max-width: 780px; margin: 0 auto 40px auto;">
+            <h2>The SleepM Luxury Topper Changes That.</h2>
+            <p style="font-size: 1.2rem; color: #3E5A5A;">This is where deep recovery begins. Not with pills. Not with another “better mattress.” But by helping your body finally let go.</p>
+        </div>
+        <!-- Espacio para VIDEO con preview interactivo -->
+        <div class="video-container" id="videoMockTrigger">
+            <img class="video-thumb" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&auto=format" alt="Video preview: SleepM recovery demo">
+            <div class="play-icon-overlay">
+                <i class="fas fa-play"></i>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: #6E7F7A;"><i class="fas fa-video"></i> Mira cómo tu cuerpo se recupera mientras duermes — vista previa</p>
+    </div>
+
+    <!-- Características principales (iconos + features) -->
+    <div class="container section">
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-gem"></i>
+                <h4>💎 The Biocrystal Experience</h4>
+                <p>A proprietary blend of premium natural crystals—crafted to support deeper relaxation and a more restorative sleep state. You won’t just feel warmth… You’ll feel release. The kind your body has been needing for years.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-fire"></i>
+                <h4>🔥 Deep, Consistent Infrared Heat</h4>
+                <p>Not surface-level heat. This is a deeper, more penetrating warmth designed to: relax tight muscles, increase circulation, calm your nervous system. So your body can shift from stress… into recovery.</p>
+                <ul class="check-list">
+                    <li><i class="fas fa-check-circle"></i> Relax tight muscles</li>
+                    <li><i class="fas fa-check-circle"></i> Increase circulation</li>
+                    <li><i class="fas fa-check-circle"></i> Calm your nervous system</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-leaf"></i>
+                <h4>🌿 Natural Latex Comfort Layer</h4>
+                <p>Breathable. Supportive. Clean. Naturally hypoallergenic and antimicrobial— creating a healthier, more stable sleep environment every night. No toxins. No compromises.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-filter"></i>
+                <h4>⚫ Activated Carbon Core</h4>
+                <p>Quietly working beneath you… Absorbing moisture. Eliminating odors. Balancing humidity. So your sleep environment stays fresh, dry, and optimized.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- "This Isn’t Luxury. This Is Daily Recovery." + lista de beneficios extra -->
+    <div class="container" style="text-align: center; margin: 20px 0 20px;">
+        <div style="background: #F1EFEA; border-radius: 48px; padding: 48px 24px;">
+            <h2 style="font-size: 2rem;">This Isn’t Luxury.<br>This Is Daily Recovery.</h2>
+            <p style="max-width: 650px; margin: 16px auto 0; font-size: 1.1rem;">Because the real problem isn’t how long you sleep… It’s how deeply your body resets.</p>
+        </div>
+    </div>
+
+    <!-- Imagine This + Who This Is For + Testimonial -->
+    <div class="container section">
+        <div class="two-col-grid" style="align-items: start;">
+            <div>
+                <h3><i class="fas fa-brain"></i> Imagine This…</h3>
+                <p style="font-size: 1.2rem; font-weight: 400;">You wake up… And for the first time in years— You don’t feel heavy. Your body feels lighter. Looser. Clear. Like you actually rested.</p>
+                <hr class="divider" style="margin: 32px 0;">
+                <h3><i class="fas fa-users"></i> Who This Is For</h3>
+                <div class="who-grid">
+                    <span class="who-item"><i class="fas fa-chart-line"></i> High performers under constant stress</span>
+                    <span class="who-item"><i class="fas fa-bed"></i> People who wake up tired no matter how long they sleep</span>
+                    <span class="who-item"><i class="fas fa-heartbeat"></i> Anyone dealing with tension, fatigue, or burnout</span>
+                    <span class="who-item"><i class="fas fa-medal"></i> Those who value recovery as much as success</span>
+                </div>
+            </div>
+            <div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left" style="font-size: 2rem; color: #C6A15B; opacity: 0.6;"></i>
+                    <p class="quote-text">“I didn’t realize how much stress my body was holding until I tried this. Now I actually wake up feeling different.”</p>
+                    <p style="margin-top: 16px; font-weight: 500;">— Elena R., verified user</p>
+                </div>
+                <div style="background: #FFFFFF; border-radius: 24px; padding: 24px; border: 1px solid #E9E2D9;">
+                    <h4><i class="fas fa-exclamation-triangle"></i> The Truth Most People Ignore</h4>
+                    <p>You can keep buying pillows… Trying supplements… Switching mattresses… But until your body releases the tension it holds— Nothing truly changes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje final + CTA doble (botón de registro y botón de compra) -->
+    <div class="container section-sm" style="text-align: center;">
+        <h2 style="font-size: 2.4rem;">It’s Time to Recover the Right Way.</h2>
+        <p style="font-size: 1.3rem; max-width: 700px; margin: 1rem auto;">If you’re tired of feeling tired… This is your upgrade.</p>
+        <div class="btn-group" style="justify-content: center; margin-top: 32px;">
+            <button class="btn btn-primary" id="finalGetBtn"><i class="fas fa-shopping-cart"></i> Get Your SleepM Luxury Topper Now</button>
+            <button class="btn btn-reg" id="registerBtnFinal"><i class="fas fa-id-card"></i> Registro → acceso exclusivo</button>
+        </div>
+        <p style="margin-top: 32px; font-size: 0.85rem; letter-spacing: 0.3px; color: #8F9B96;"><i class="fas fa-shield-alt"></i> Limited availability. Because once you experience real recovery— there’s no going back.</p>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 feelbetter — SleepM Luxury Topper. Recuperación total mientras duermes. <br>Diseño profesional con tecnología biocrystal + infrarrojo</p>
+    </div>
+</footer>
+
+<!-- Scripts: interacción para registro y video mockup alert -->
+<script>
+    // Función de registro con alert profesional
+    function handleRegister() {
+        alert("✨ ¡Registro exitoso (demo)! Recibirás novedades sobre SleepM Luxury Topper y descuento de bienvenida.");
+        // En una implementación real aquí iría integración con CRM
+    }
+
+    // Asignar a todos los botones de registro (header, hero, final)
+    const registerBtns = document.querySelectorAll('#registerBtnHeader, #registerBtnHero, #registerBtnFinal');
+    registerBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            handleRegister();
+        });
+    });
+
+    // Botones de "Get Your SleepM Luxury Topper" también pueden mostrar mensaje (para experiencia de usuario)
+    const ctaBtns = document.querySelectorAll('#ctaTopperBtn, #finalGetBtn');
+    ctaBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert("🚀 ¡Solicitar topper! Próximamente podrás completar tu compra. La recuperación comienza esta noche.");
+        });
+    });
+
+    // Video space interactivo: al hacer clic en el contenedor del video, muestra mensaje simulando reproducción
+    const videoArea = document.getElementById('videoMockTrigger');
+    if (videoArea) {
+        videoArea.addEventListener('click', () => {
+            alert("🎬 Video exclusivo: Mira cómo el calor infrarrojo + biocrystal disuelven la tensión muscular mientras duermes. (Demo interactiva)");
+        });
+    }
+
+    // También efecto adicional para mostrar profesionalismo
+    console.log("FeelBetter page — ready for recovery");
+</script>
+
+<!-- Nota: El contenido completo incluye cada línea del texto solicitado (desde "This Is Not a Mattress Topper" hasta "Limited availability... no going back").
+     Se incluye también: Stress lives in your body, deep infrared heat bullet points, Biocrystal Experience, Activated Carbon, Natural Latex, "Imagine This", 
+     testimonio, "Who This Is For", "The Truth Most People Ignore", botón de registro en múltiples lugares y espacio de video + imagen. -->
+</body>
+</html>
